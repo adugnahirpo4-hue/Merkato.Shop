@@ -1,0 +1,342 @@
+/* ==========================================================================
+   1. CSS Reset & Variables
+   ========================================================================== */
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --accent-color: #06b6d4;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 3rem;
+}
+
+/* ==========================================================================
+   2. Header & Navigation
+   ========================================================================== */
+nav {
+  background: #0f172a;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+
+nav a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  color: var(--accent-color);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   3. Main Header & Hero Section
+   ========================================================================== */
+h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 2.5rem 0 1rem;
+  color: var(--text-main);
+}
+
+img[src*="background"] {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: 320px;
+  object-fit: cover;
+  margin: 0 auto 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+body > p {
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  padding: 0 1rem;
+}
+
+body > a[href^="mailto"] {
+  display: inline-block;
+  margin: 0 auto 2rem;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  text-align: center;
+}
+
+body > a[href^="mailto"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Make email link center aligned in page flow */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+nav, form, ul, h1, h2, h3, body > p, img[src*="background"] {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* ==========================================================================
+   4. Search Form
+   ========================================================================== */
+form[method="get"] {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem auto 3rem;
+  max-width: 500px;
+  padding: 0 1rem;
+}
+
+form[method="get"] input[type="text"] {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+form[method="get"] input[type="text"]:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+form  button {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+form[method="get"] button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   5. Products Section
+   ========================================================================== */
+h2 {
+  font-size: 2rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+body > p:nth-of-type(2) {
+  margin-bottom: 2rem;
+}
+
+h3 {
+  display: none; /* Clean up duplicate heading */
+}
+
+/* Product Container Grid */
+ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+  margin-bottom: 4rem;
+}
+
+/* Product Items (Cards) */
+ul > li {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-top: 1.5rem;
+  grid-column: 1 / -1; /* Header spacing for items */
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+ul > li:first-child {
+  margin-top: 0;
+}
+
+details {
+  grid-column: 1 / -1;
+  background: white;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+summary {
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--text-main);
+  outline: none;
+}
+
+details p {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Product Images Styling */
+ul > img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: white;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+ul > img:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   6. Review & User Details Form
+   ========================================================================== */
+form:not([method="get"]) {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+form:not([method="get"]) label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-main);
+}
+
+form:not([method="get"]) input[type="text"],
+form:not([method="get"]) input[type="email"],
+form:not([method="get"]) select,
+form:not([method="get"]) textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+form:not([method="get"]) input:focus,
+form:not([method="get"]) select:focus,
+form:not([method="get"]) textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+form:not([method="get"]) h2 {
+  font-size: 1.5rem;
+  text-align: left;
+  margin: 1.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+form:not([method="get"]) button[type="submit"] {
+  width: 100%;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+form:not([method="get"]) button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  opacity: 0.95;
+}
