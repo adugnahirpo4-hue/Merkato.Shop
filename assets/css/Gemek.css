@@ -6,7 +6,7 @@
   --primary-hover: #4338ca;
   --accent-color: #06b6d4;
   --bg-color: #f8fafc;
-  --card-bg: #ffffff;
+  --card-bg: #008eb515;
   --text-main: #0f172a;
   --text-muted: #64748b;
   --border-color: #e2e8f0;
@@ -118,7 +118,7 @@ body > a[href^="mailto"] {
   margin: 0 auto 2rem;
   padding: 0.75rem 1.75rem;
   background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-  color: white;
+  color: rgb(0, 0, 0);
   text-decoration: none;
   border-radius: 50px;
   font-weight: 600;
@@ -128,7 +128,7 @@ body > a[href^="mailto"] {
 }
 
 body > a[href^="mailto"]:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }
 
